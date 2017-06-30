@@ -4,4 +4,5 @@ Welcome to the aifred wiki!
 The following code base was designed with simplicity of use in mind without sacrificing customizations. Here we will describe the use of the API to modify and train your own networks in addition to all of the tools at hand.
 
 # Contents
-* API Usage
+* Getting started
+* How to use
