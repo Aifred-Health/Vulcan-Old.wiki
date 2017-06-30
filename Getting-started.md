@@ -1,6 +1,7 @@
 # Installing dependencies
 Before we can begin using all of the tools, one must first install all of the required tools using:
 `<sudo> pip install -r requirements`
+
 This will install the following libraries:
 * [Theano](http://deeplearning.net/software/theano/introduction.html) (development version)
 * [Lasagne](http://lasagne.readthedocs.io/en/latest/) (development version)
