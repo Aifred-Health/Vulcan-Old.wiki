@@ -4,7 +4,7 @@
 * [Training the model](https://github.com/rfratila/aifred/wiki/How-to-Use#training-the-model)
 * [Conducting the test suite](https://github.com/rfratila/aifred/wiki/How-to-Use#conducting-the-test-suite)
 * [Saving network to disk](https://github.com/rfratila/aifred/wiki/How-to-Use#saving-network-to-disk)
-* [Saving the training data to disk](https://github.com/rfratila/aifred/wiki/How-to-Use#saving-training-data-to-disk)
+* [Saving the training data to disk](https://github.com/rfratila/aifred/wiki/How-to-Use#saving-the-training-data-to-disk)
 
 # Building a network
 ***
