@@ -1,6 +1,7 @@
 # Contents
 * [Building a network](https://github.com/rfratila/aifred/wiki/How-to-Use#building-a-network)
 * [Loading a network from disk](https://github.com/rfratila/aifred/wiki/How-to-Use#loading-a-network-from-disk)
+* [Get network output](https://github.com/rfratila/aifred/wiki/How-to-Use#get-network-output)
 * [Training the model](https://github.com/rfratila/aifred/wiki/How-to-Use#training-the-model)
 * [Conducting the test suite](https://github.com/rfratila/aifred/wiki/How-to-Use#conducting-the-test-suite)
 * [Saving network to disk](https://github.com/rfratila/aifred/wiki/How-to-Use#saving-network-to-disk)
@@ -34,6 +35,17 @@ Since we save the entire Network object to disk, this alleviates the trouble of 
 `
 dense_net = Network.load_model('path/to_model.network')
 `
+
+# Get network output
+***
+
+To do a forward pass of data through the network, run:
+
+`
+dense_net.forward_pass(input_data=data, convert_to_class=False)
+`
+
+If you would like the class probabilities, keep `convert_to_class` to False. If you would like a list of predictions for each input sample, set the parameter `convert_to_class` as True.
 
 # Training the model
 ***
@@ -76,7 +88,7 @@ Once you are satisfied with how your model performs, saving it is as easy as:
 dense_net.save_model()
 `
 
-There is an optional `save_path` parameter which is the folder where the model will save. It defaults to `models`.
+There is an optional `save_path` parameter which is the folder where the model will save. It defaults to `models`. It will also save the metadata, in JSON form, describing the network architecture for later analysis.
 
 # Saving the training data to disk
 ***
