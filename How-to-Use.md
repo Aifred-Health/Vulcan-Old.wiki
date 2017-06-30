@@ -1,3 +1,11 @@
+# Contents
+* Building a network
+* Loading a network from disk
+* Training the model
+* Conducting the test suite on your model
+* Saving network to disk
+* Saving the training data to disk
+
 # Building a network
 ***
 
@@ -59,7 +67,7 @@ The method conduct_test() will perform all the relevant metrics that one would n
 dense_net.conduct_test(test_x=TEST_SET_SAMPLES, test_y=TEST_SET_LABELS)
 `
 
-# Saving model to disk
+# Saving network to disk
 ***
 
 Once you are satisfied with how your model performs, saving it is as easy as:
