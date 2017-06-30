@@ -12,6 +12,8 @@
 
 The Network object is equipped with constructing any DNN by specifying a few variables first.
 ```
+from src.net import Network
+
 dense_net = Network(
     name='NETWORK_NAME',
     dimensions=(None, SIZE_OF_ROW),
