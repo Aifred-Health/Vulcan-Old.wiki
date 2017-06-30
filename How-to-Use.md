@@ -1,10 +1,10 @@
 # Contents
-* Building a network
-* Loading a network from disk
-* Training the model
-* Conducting the test suite on your model
-* Saving network to disk
-* Saving the training data to disk
+* [Building a network](https://github.com/rfratila/aifred/wiki/How-to-Use#building-a-network)
+* [Loading a network from disk](https://github.com/rfratila/aifred/wiki/How-to-Use#loading-a-network-from-disk)
+* [Training the model](https://github.com/rfratila/aifred/wiki/How-to-Use#training-the-model)
+* [Conducting the test suite](https://github.com/rfratila/aifred/wiki/How-to-Use#conducting-the-test-suite)
+* [Saving network to disk](https://github.com/rfratila/aifred/wiki/How-to-Use#saving-network-to-disk)
+* [Saving the training data to disk](https://github.com/rfratila/aifred/wiki/How-to-Use#saving-training-data-to-disk)
 
 # Building a network
 ***
@@ -59,7 +59,7 @@ dense_net.train(
 * batch_ratio: When memory is a limiting factor, this will partition the training data by the specified percentage. Example: at 0.25, the model will train on 25% of the data at once and iterate 4 times until all training data has been used during a single epoch.
 * plot: Set to True if you desire live feedback about model performance. Set to False if you are training with no display.
 
-# Conducting the test suite on your model
+# Conducting the test suite
 ***
 The method conduct_test() will perform all the relevant metrics that one would need to determine if the model is performing well enough. Passing it test samples and labels (which have not been trained on) is all it requires.
 
