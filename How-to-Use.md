@@ -1,0 +1,89 @@
+# Building a network
+***
+
+The Network object is equipped with constructing any DNN by specifying a few variables first.
+```
+dense_net = Network(
+    name='NETWORK_NAME',
+    dimensions=(None, SIZE_OF_ROW),
+    input_var=TENSOR_VAR,
+    y=TENSOR_VAR,
+    units=LIST_OF_NODES_PER_LAYER,
+    dropouts=LIST_OF_DROPOUT_RATES_PER_LAYER,
+    input_network=None,
+    num_classes=None,
+    activation='rectify',
+    learning_rate=0.001
+)
+```
+The parameters `name, dimensions, input_var, y, units, and dropouts` are required to be defined. The parameters `input_network, num_classes, activation, and learning_rate` are defaulted values (as shown above) but they can also be modified.
+
+# Loading a network from disk
+***
+
+Since we save the entire Network object to disk, this alleviates the trouble of saving network weights separately. You don't need to worry about remembering what the network configuration was, the save does. It's as simple as:
+
+`
+dense_net = Network.load_model('path/to_model.network')
+`
+
+# Training the model
+***
+
+Training a network requires a few parameters and passed data. One would configure a training session as such:
+```
+dense_net.train(
+    epochs=NUM_OF_EPOCHS,
+    train_x=TRAINING_SET_SAMPLES,
+    train_y=TRAINING_SET_LABELS,
+    val_x=VALIDATION_SET_SAMPLES,
+    val_y=VALIDATION_SET_LABELS,
+    batch_ratio=PARTITION_PERCENTAGE,
+    plot=[True|False]
+)
+```
+
+* epochs: The number of iterations you want your model to pass over the entire data.
+* train_x: The training samples you would like to train the model on.
+* train_y: The training labels you would like to train the model against.
+* val_x: The samples you would like to validate the model with (which have not been trained on).
+* val_y: The labels you would like to validate the model with (which have not been trained on).
+* batch_ratio: When memory is a limiting factor, this will partition the training data by the specified percentage. Example: at 0.25, the model will train on 25% of the data at once and iterate 4 times until all training data has been used during a single epoch.
+* plot: Set to True if you desire live feedback about model performance. Set to False if you are training with no display.
+
+# Conducting the test suite on your model
+***
+The method conduct_test() will perform all the relevant metrics that one would need to determine if the model is performing well enough. Passing it test samples and labels (which have not been trained on) is all it requires.
+
+`
+dense_net.conduct_test(test_x=TEST_SET_SAMPLES, test_y=TEST_SET_LABELS)
+`
+
+# Saving model to disk
+***
+
+Once you are satisfied with how your model performs, saving it is as easy as:
+
+`
+dense_net.save_model()
+`
+
+There is an optional `save_path` parameter which is the folder where the model will save. It defaults to `models`.
+
+# Saving the training data to disk
+***
+
+To save the training curves, which consists of:
+* epoch
+* training_error
+* training_accuracy
+* validation_error
+* validation_accuracy
+
+is as easy as:
+
+`
+dense_net.save_record()
+`
+
+There is an optional `save_path` parameter which is the folder where the record will save. It defaults to `records`.
