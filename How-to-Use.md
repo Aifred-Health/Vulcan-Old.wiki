@@ -38,6 +38,8 @@ Since we save the entire Network object to disk, this alleviates the trouble of 
 dense_net = Network.load_model('path/to_model.network')
 `
 
+Since certain variables are ommited from save, the network will load some of them and then build the rest of them internally. No additional steps are needed to be taken except for making sure your .theanorc file is configured properly.
+
 # Get network output
 ***
 
@@ -90,7 +92,14 @@ Once you are satisfied with how your model performs, saving it is as easy as:
 dense_net.save_model()
 `
 
-There is an optional `save_path` parameter which is the folder where the model will save. It defaults to `models`. It will also save the metadata, in JSON form, describing the network architecture for later analysis.
+There is an optional `save_path` parameter which is the folder where the model will save. It defaults to `models`. It will also save the metadata, in JSON form, describing the network architecture for later analysis. There are certain variables that must be left out of saving to allow for gpu and cpu cross compatibility:
+
+* trainer <class 'theano.compile.function_module.Function'>
+* validator <class 'theano.compile.function_module.Function'>
+* y <class 'theano.tensor.var.TensorVariable'>
+* cost <class 'theano.tensor.var.TensorVariable'>
+* input_var <class 'theano.tensor.var.TensorVariable'>
+* output <class 'theano.compile.function_module.Function'>
 
 # Saving the training data to disk
 ***
