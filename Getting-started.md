@@ -13,3 +13,43 @@ This will install the following libraries:
 
 # File storage
 All of the core features are implemented in src. Training scripts are found in the home folder
+
+# theano-cpu
+***
+
+This is what the .theanorc file (in home directory) should look like when running with the cpu
+```
+[global]
+floatX = float32
+device = cpu
+verbosity='high'
+
+[experimental]
+unpickle_gpu_on_cpu = True
+```
+If you have a BLAS library installed, make sure to include that in there such as:
+```
+[blas]
+ldflags = -lopenblas
+```
+
+# theano-gpu
+***
+
+This is what the .theanorc file (in home directory) should look like when running with the gpu
+```
+[global]
+device=cuda0
+contexts=dev1->cuda1;dev2->cuda2;dev3->cuda3
+floatX = float32
+
+[lib]
+cnmem=1
+
+[nvcc]
+flags=-D_FORCE_INLINES
+
+[dnn]
+include_path=/usr/local/cuda/include
+library_path=/usr/local/cuda/lib64
+```
