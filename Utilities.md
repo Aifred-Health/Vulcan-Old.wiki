@@ -1,4 +1,5 @@
 Contents
+* [get_all_embedded_networks()](https://github.com/rfratila/aifred/wiki/Utilities#get_all_embedded_networks)
 * [round_list()](https://github.com/rfratila/aifred/wiki/Utilities#round_list)
 * [get_confusion_matrix()](https://github.com/rfratila/aifred/wiki/Utilities#get_confusion_matrix)
 * [get_one_hot()](https://github.com/rfratila/aifred/wiki/Utilities#get_one_hot)
@@ -11,6 +12,21 @@ To use any of these:
 `
 from src.utils import *
 `
+
+# get_all_embedded_networks()
+***
+"""
+    Return all embedded networks of type Network.
+
+    Args:
+        network: tallest point, hierarchically, of which to begin
+            gathering the embedded networks
+
+    Returns: a list of Networks in order of their stack
+        example: if we have a model a[b[c]], it will return
+        [a,b,c]. the specific layer that was attached can be extracted
+        from the individual network itself.
+    """
 
 # round_list()
 ***
