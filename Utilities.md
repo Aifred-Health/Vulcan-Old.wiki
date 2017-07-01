@@ -1,10 +1,10 @@
 Contents
-* round_list()
-* get_confusion_matrix()
-* get_one_hot()
-* get_class()
-* display_record()
-* get_timestamp()
+* [round_list()](https://github.com/rfratila/aifred/wiki/Utilities#round_list)
+* [get_confusion_matrix()](https://github.com/rfratila/aifred/wiki/Utilities#get_confusion_matrix)
+* [get_one_hot()](https://github.com/rfratila/aifred/wiki/Utilities#get_one_hot)
+* [get_class()](https://github.com/rfratila/aifred/wiki/Utilities#get_class)
+* [display_record()](https://github.com/rfratila/aifred/wiki/Utilities#display_record)
+* [get_timestamp()](https://github.com/rfratila/aifred/wiki/Utilities#get_timestamp)
 
 # round_list()
 ***
