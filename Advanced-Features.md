@@ -17,7 +17,7 @@ or a specific layer from a network with:
 input_network=another_network.layers[2]
 `
 
-#Custom cost function
+# Custom cost function
 ***
 Once you have specified a new cost function, you need to update the neccesary properties of the network using:
 `
