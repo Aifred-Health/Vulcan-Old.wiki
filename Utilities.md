@@ -39,6 +39,16 @@ Reformat truth matrix to same size as the output of the dense network.
 
 # get_class()
 ***
+Reformat truth matrix to be the classes in a 1D array.
+
+    Args:
+        in_matrix: one-hot matrix
+
+    Returns: Class array
+
+
+# display_record()
+***
 Display the training curve for a network training session.
 
     Args:
