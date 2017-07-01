@@ -39,7 +39,6 @@ dense_net.save_model()
 
 You can load up embedded networks just by loading the deepest network just as you normally would [load](https://github.com/rfratila/aifred/wiki/How-to-Use#loading-a-network-from-disk) a network. Behind the scenes it will extract the other networks and recursively build the theano graph. You can use the [get_all_embedded_networks()](https://github.com/rfratila/aifred/wiki/Utilities#get_all_embedded_networks()) from utils to get a list of the embedded networks in ascending order.
 ****IMPORTANT****
-***
 Make sure to save networks higher up before saving the deeper ones as is demonstrated above in the example
 
 # Custom cost function
