@@ -8,17 +8,33 @@
 When creating another network but you want the input to be that of another network, you have to specify the `input_network` parameter. You can either pass  an entire network with:
 
 ```
-input_var = another_network.input_var,
-y = another_network.y,
-input_network=another_network.network
-```
+input_var = T.fmatrix('input')
+y = T.fmatrix('truth')
 
-or a specific layer from a network with:
+autoencoder = Network(
+    name='autoencoder_mnist',
+    dimensions=(None, int(train_images.shape[1])),
+    input_var=input_var,
+    y=y,
+    units=[784, 392, 784],
+    dropouts=[0.2, 0.2, 0.2],
+    input_network=None,
+    num_classes=None
+)
 
-```
-input_var = another_network.input_var,
-y = another_network.y,
-input_network=another_network.layers[2]
+autoencoder.save_model()
+
+dense_net = Network(
+    name='3_dense',
+    dimensions=(None, int(train_images.shape[1])),
+    input_var=input_var,
+    y=y,
+    units=[4096, 1024, 784],
+    dropouts=[0.2, 0.2, 0.2],
+    input_network={'network': autoencoder, 'layer': 4},
+    num_classes=10
+)
+dense_net.save_model()
 ```
 
 # Custom cost function
