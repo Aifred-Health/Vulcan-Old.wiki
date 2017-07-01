@@ -37,6 +37,8 @@ dense_net = Network(
 dense_net.save_model()
 ```
 
+You can load up embedded networks just by loading the deepest network just as you normally would [load] () a network. Behind the scenes it will extract the other networks and recursively build the theano graph. You can use the [get_all_embedded_networks()]() from utils to get a list of the embedded networks in ascending order.
+
 # Custom cost function
 ***
 Once you have specified a new cost function, you need to update the neccesary properties of the network using:
