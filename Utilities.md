@@ -15,7 +15,6 @@ from src.utils import *
 
 # get_all_embedded_networks()
 ***
-"""
     Return all embedded networks of type Network.
 
     Args:
@@ -26,7 +25,6 @@ from src.utils import *
         example: if we have a model a[b[c]], it will return
         [a,b,c]. the specific layer that was attached can be extracted
         from the individual network itself.
-    """
 
 # round_list()
 ***
