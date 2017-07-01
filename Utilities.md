@@ -6,6 +6,12 @@ Contents
 * [display_record()](https://github.com/rfratila/aifred/wiki/Utilities#display_record)
 * [get_timestamp()](https://github.com/rfratila/aifred/wiki/Utilities#get_timestamp)
 
+To use any of these:
+
+`
+from src.utils import *
+`
+
 # round_list()
 ***
 Return the same list with each item rounded off.
