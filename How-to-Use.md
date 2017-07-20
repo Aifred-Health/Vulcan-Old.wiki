@@ -92,7 +92,7 @@ Once you are satisfied with how your model performs, saving it is as easy as:
 dense_net.save_model()
 `
 
-There is an optional `save_path` parameter which is the folder where the model will save. It defaults to `models`. It will also save the metadata, in JSON form, describing the network architecture for later analysis. There are certain variables that must be left out of saving to allow for gpu and cpu cross compatibility:
+This will also save shallower connected networks if they haven't been saved yet. There is an optional `save_path` parameter which is the folder where the model will save. It defaults to `models`. It will also save the metadata, in JSON form, describing the network architecture for later analysis. There are certain variables that must be left out of saving to allow for gpu and cpu cross compatibility:
 
 * trainer <class 'theano.compile.function_module.Function'>
 * validator <class 'theano.compile.function_module.Function'>
