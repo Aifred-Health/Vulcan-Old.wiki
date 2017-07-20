@@ -22,7 +22,7 @@ autoencoder = Network(
     num_classes=None
 )
 
-autoencoder.save_model()
+autoencoder.save_model() # not required 
 
 dense_net = Network(
     name='3_dense',
@@ -34,12 +34,10 @@ dense_net = Network(
     input_network={'network': autoencoder, 'layer': 4},
     num_classes=10
 )
-dense_net.save_model()
+dense_net.save_model() # can also save the input_network
 ```
 
-You can load up embedded networks just by loading the deepest network just as you normally would [load](https://github.com/rfratila/aifred/wiki/How-to-Use#loading-a-network-from-disk) a network. Behind the scenes it will extract the other networks and recursively build the theano graph. You can use the [get_all_embedded_networks()](https://github.com/rfratila/aifred/wiki/Utilities#get_all_embedded_networks()) from utils to get a list of the embedded networks in ascending order.
-****IMPORTANT****
-Make sure to save networks higher up before saving the deeper ones as is demonstrated above in the example
+You can load up embedded networks just by loading the deepest network just as you normally would [load](https://github.com/rfratila/aifred/wiki/How-to-Use#loading-a-network-from-disk) a network. Behind the scenes it will extract the other networks and recursively build the theano graph. You can use the [get_all_embedded_networks()](https://github.com/rfratila/aifred/wiki/Utilities#get_all_embedded_networks()) from utils to get a list of the embedded networks in ascending order. Shallower networks will be saved automatically if not already saved before the deeper network.
 
 # Custom cost function
 ***
