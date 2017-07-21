@@ -1,6 +1,7 @@
 # Contents
 * [Stitching networks together](https://github.com/rfratila/aifred/wiki/How-to-Use#stitching-networks-together)
 * [Custom cost function](https://github.com/rfratila/aifred/wiki/How-to-Use#custom-cost-function)
+* [Snapshot ensemble](https://github.com/rfratila/aifred/wiki/How-to-Use#snapshot-ensemble)
 
 # Stitching networks together
 ***
@@ -45,4 +46,31 @@ Once you have specified a new cost function, you need to update the neccesary pr
 ```
 my_net.cost = new_cost
 my_net.trainer = my_net.create_trainer()
+```
+# Snapshot ensemble
+***
+```
+input_var = T.fmatrix('input')
+y = T.fmatrix('truth')
+
+dense_net = Network(
+    name='3_dense_test',
+    dimensions=(None, int(train_images.shape[1])),
+    input_var=input_var,
+    y=y,
+    units=[784, 784],
+    dropouts=[0.2, 0.2],
+    input_network=None,
+    num_classes=10,
+    activation='rectify',
+    learning_rate=0.01
+)
+
+ensemble_dense = Snapshot(
+    name='snap_test',
+    template_network=dense_net,
+    n_snapshots=2,
+    n_epochs=2,
+    batch_ratio=0.005
+)
 ```
