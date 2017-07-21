@@ -29,7 +29,7 @@ dense_net = Network(
     learning_rate=0.001
 )
 ```
-The parameters `name, dimensions, input_var, y, units, and dropouts` are required to be defined. The parameters `input_network, num_classes, activation, and learning_rate` are defaulted values (as shown above) but they can also be modified.
+The parameters `name, dimensions, input_var, y, units, and dropouts` are required to be defined. The parameters `input_network, num_classes, activation, pred_activation, optimizer and learning_rate` are defaulted values (as shown above) but they can also be modified.
 
 # Loading a network from disk
 ***
