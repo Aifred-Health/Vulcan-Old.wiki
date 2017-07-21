@@ -38,7 +38,7 @@ dense_net = Network(
 dense_net.save_model() # can also save the input_network
 ```
 
-You can load up embedded networks just by loading the deepest network just as you normally would [load](https://github.com/rfratila/aifred/wiki/How-to-Use#loading-a-network-from-disk) a network. Behind the scenes it will extract the other networks and recursively build the theano graph. You can use the [get_all_embedded_networks()](https://github.com/rfratila/aifred/wiki/Utilities#get_all_embedded_networks()) from utils to get a list of the embedded networks in ascending order. Shallower networks will be saved automatically if not already saved before the deeper network.
+You can load up embedded networks just by loading the deepest network just as you normally would [load](https://github.com/rfratila/aifred/wiki/How-to-Use#loading-a-network-from-disk) a network. Behind the scenes it will extract the other networks and recursively build the theano graph. You can use the [get_all_embedded_networks()](https://github.com/rfratila/aifred/wiki/Utilities#get_all_embedded_networks()) from utils to get a list of the embedded networks in ascending order. Shallower networks will be saved automatically if not already saved before the deeper network. ***NOTE*** If you choose to train a shallower network some more, make sure to save it and then save the deepest network again to update it.
 
 # Custom cost function
 ***
