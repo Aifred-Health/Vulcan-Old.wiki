@@ -24,6 +24,8 @@ dense_net = Network(
     input_network=None,
     num_classes=None,
     activation='rectify',
+    pred_activation='softmax',
+    optimizer='adam',
     learning_rate=0.001
 )
 ```
