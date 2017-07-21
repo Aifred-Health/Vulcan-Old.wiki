@@ -73,4 +73,12 @@ ensemble_dense = Snapshot(
     n_epochs=2,
     batch_ratio=0.005
 )
+ensemble_dense.train(
+    train_x=train_images[:50000],
+    train_y=train_labels[:50000],
+    val_x=train_images[50000:60000],
+    val_y=train_labels[50000:60000],
+    plot=True
+)
+ensemble_dense.save_ensemble()
 ```
