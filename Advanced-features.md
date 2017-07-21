@@ -1,7 +1,7 @@
 # Contents
-* [Stitching networks together](https://github.com/rfratila/aifred/wiki/How-to-Use#stitching-networks-together)
-* [Custom cost function](https://github.com/rfratila/aifred/wiki/How-to-Use#custom-cost-function)
-* [Snapshot ensemble](https://github.com/rfratila/aifred/wiki/How-to-Use#snapshot-ensemble)
+* [Stitching networks together](https://github.com/rfratila/aifred/wiki/Advanced-features#stitching-networks-together)
+* [Custom cost function](https://github.com/rfratila/aifred/wiki/Advanced-features#custom-cost-function)
+* [Snapshot ensemble](https://github.com/rfratila/aifred/wiki/Advanced-features#snapshot-ensemble)
 
 # Stitching networks together
 ***
