@@ -46,6 +46,8 @@ Once you have specified a new cost function, you need to update the neccesary pr
 ```
 my_net.cost = new_cost
 my_net.trainer = my_net.create_trainer()
+my_net.val_cost = new_cost
+my_net.validator = my_net.create_validator()
 ```
 # Snapshot ensemble
 ***
