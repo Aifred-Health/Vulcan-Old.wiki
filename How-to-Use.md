@@ -79,10 +79,12 @@ dense_net.train(
 
 # Conducting the test suite
 ***
-The method conduct_test() will perform all the relevant metrics that one would need to determine if the model is performing well enough. Passing it test samples and labels (which have not been trained on) is all it requires.
+The method run_test() will perform all the relevant metrics that one would need to determine if the model is performing well enough. Passing it test samples and labels (which have not been trained on) is all it requires.
 
 `
-dense_net.conduct_test(test_x=TEST_SET_SAMPLES, test_y=TEST_SET_LABELS)
+from src.model_tests import run_test, k_fold_validation
+run_test(dense_net, test_x=TEST_SET_SAMPLES, test_y=TEST_SET_LABELS)
+k_fold_validation(dense_net, test_x=TEST_SET_SAMPLES, test_y=TEST_SET_LABELS, k=K_FOLDS, epochs=NUM_EPOCHS_PER_FOLD)
 `
 
 # Saving network to disk
