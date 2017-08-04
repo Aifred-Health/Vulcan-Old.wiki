@@ -69,16 +69,19 @@ dense_net = Network(
 ensemble_dense = Snapshot(
     name='snap_test',
     template_network=dense_net,
-    n_snapshots=2,
-    n_epochs=2,
-    batch_ratio=0.005
+    n_snapshots=2
 )
+
 ensemble_dense.train(
+    epochs=2,
     train_x=train_images[:50000],
     train_y=train_labels[:50000],
     val_x=train_images[50000:60000],
     val_y=train_labels[50000:60000],
+    batch_ratio=0.05,
     plot=True
 )
-ensemble_dense.save_ensemble()
+
+run_test(ensemble_dense, test_x=train_images[50000:60000], test_y=train_labels[50000:60000])
+ensemble_dense.save_model()
 ```
