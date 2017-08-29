@@ -6,7 +6,7 @@
 # Stitching networks together
 ***
 
-When creating another network but you want the input to be that of another network, you have to specify the `input_network` parameter. You can either pass  an entire network with:
+When creating another network but you want the input to be that of another network, you have to specify the `input_network` parameter. You can pass  an entire network with:
 
 ```
 input_var = T.fmatrix('input')
@@ -47,8 +47,13 @@ dense_net = Network(
 )
 dense_net.save_model() # can also save the input_network
 ```
+You just need to specify:
+* network: a Network object
+* layer: the index of the layer to get output from. NOTE: 0 indexed; input layer and noise/pool layers are 
+         included in the list of layers for a network.
+* get_params: if you want the input model to be trainable by the receiving network
 
-You can load up embedded networks just by loading the deepest network just as you normally would [load](https://github.com/rfratila/aifred/wiki/How-to-Use#loading-a-network-from-disk) a network. Behind the scenes it will extract the other networks and recursively build the theano graph. You can use the [get_all_embedded_networks()](https://github.com/rfratila/aifred/wiki/Utilities#get_all_embedded_networks()) from utils to get a list of the embedded networks in ascending order. Shallower networks will be saved automatically if not already saved before the deeper network. ***NOTE*** If you choose to train a shallower network some more, make sure to save it and then save the deepest network again to update it.
+You can load up embedded networks just by loading the deepest network just as you normally would [load](https://github.com/rfratila/aifred/wiki/How-to-Use#loading-a-network-from-disk) a network. Behind the scenes, it will extract the other networks and recursively build the Theano graph. You can use the [get_all_embedded_networks()](https://github.com/rfratila/aifred/wiki/Utilities#get_all_embedded_networks()) from utils to get a list of the embedded networks in ascending order. Shallower networks will be saved automatically if not already saved before the deeper network. ***NOTE*** If you choose to train a shallower network some more, make sure to save it and then save the deepest network again to update it.
 
 # Custom cost function
 ***
