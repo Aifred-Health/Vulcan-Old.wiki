@@ -1,4 +1,9 @@
 Contents
+* [display_tsne()](https://github.com/rfratila/aifred/wiki/Utilities#display_tsne)
+* [display_receptive_fields()](https://github.com/rfratila/aifred/wiki/Utilities#display_receptive_fields)
+* [get_notable_indices()](https://github.com/rfratila/aifred/wiki/Utilities#get_notable_indices)
+* [display_saliency_overlay()](https://github.com/rfratila/aifred/wiki/Utilities#display_saliency_overlay)
+* [get_saliency_map()](https://github.com/rfratila/aifred/wiki/Utilities#get_saliency_map)
 * [get_all_embedded_networks()](https://github.com/rfratila/aifred/wiki/Utilities#get_all_embedded_networks)
 * [round_list()](https://github.com/rfratila/aifred/wiki/Utilities#round_list)
 * [get_confusion_matrix()](https://github.com/rfratila/aifred/wiki/Utilities#get_confusion_matrix)
@@ -12,6 +17,64 @@ To use any of these:
 `
 from src.utils import *
 `
+# display_tsne()
+***
+    t-distributed Stochastic Neighbor Embedding (t-SNE) visualization [1].
+
+    [1]: Maaten, L., Hinton, G. (2008). Visualizing Data using t-SNE.
+            JMLR 9(Nov):2579--2605.
+
+    Args:
+        train_x: 2d numpy array (batch, features) of samples
+        train_y: 2d numpy array (batch, labels) for samples
+        label_map: a dict of labelled (int, string) key, value pairs
+
+# display_receptive_fields()
+***
+    Display receptive fields of layers from a network [1].
+
+    [1]: Luo, W., Li, Y., Urtason, R., Zemel, R. (2016).
+         Understanding the Effective Receptive Field in Deep
+         Convolutional Neural Networks. Advances in Neural Information
+         Processing Systems, 29 (NIPS 2016)
+
+
+    Args:
+        network: Network object
+        layer: list of layer indices to get fields from
+        top_k: most and least k important features from field
+
+    Returns a dict of the top k and bottom k important features.
+
+# get_notable_indices()
+***
+    Return dict of top k and bottom k features useful from matrix.
+
+    Args:
+        matrix: 1d numpy array
+        top_k: defaults to top and bottom 5 indices
+
+# display_saliency_overlay()
+***
+    Plots overlay saliency map over image.
+
+    Args:
+        image: numpy array (1d vector) for single image
+        saliency_mape: numpy array (1d vector) for image
+        shape: the dimensions of the image. defaults to mnist.
+
+# get_saliency_map()
+***
+    Calculate the saliency map for all input samples.
+
+    Calculates the derivative of the score w.r.t the input.
+    Helps with getting the 'why' from a prediction.
+
+    Args:
+        network: Network type to get saliency from
+        input_data: ndarray(2D), batch of samples
+
+    Returns saliency map for all given samples
 
 # get_all_embedded_networks()
 ***
