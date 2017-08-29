@@ -14,13 +14,34 @@ The Network object is equipped with constructing any DNN by specifying a few var
 ```
 from src.net import Network
 
+input_var = T.fmatrix('input')
+y = T.fmatrix('truth')
+
+# Dense network configuration example
+network_dense_config = {
+    'mode': 'dense',
+    'units': [1024, 1024, 784],
+    'dropouts': [0.2, 0.2, 0.2],
+}
+
+# convolutional network configuration example
+network_conv_config = {
+    'mode': 'conv',
+    'filters': [16, 32],
+    'filter_size': [[5, 5], [5, 5]],
+    'stride': [[1, 1], [1, 1]],
+    'pool': {
+        'mode': 'average_exc_pad',
+        'stride': [[2, 2], [2, 2]]
+    }
+}
+
 dense_net = Network(
     name='NETWORK_NAME',
     dimensions=(None, SIZE_OF_ROW),
     input_var=TENSOR_VAR,
     y=TENSOR_VAR,
-    units=LIST_OF_NODES_PER_LAYER,
-    dropouts=LIST_OF_DROPOUT_RATES_PER_LAYER,
+    config=network_dense_config,
     input_network=None,
     num_classes=None,
     activation='rectify',
@@ -29,7 +50,7 @@ dense_net = Network(
     learning_rate=0.001
 )
 ```
-The parameters `name, dimensions, input_var, y, units, and dropouts` are required to be defined. The parameters `input_network, num_classes, activation, pred_activation, optimizer and learning_rate` are defaulted values (as shown above) but they can also be modified.
+The parameters `name, dimensions, input_var, y, config` are required to be defined. The parameters `input_network, num_classes, activation, pred_activation, optimizer and learning_rate` are defaulted values (as shown above) but they can also be modified.
 
 # Loading a network from disk
 ***
@@ -84,9 +105,9 @@ The method run_test() will perform all the relevant metrics that one would need 
 ```
 from src.model_tests import run_test, k_fold_validation
 
-run_test(dense_net, test_x=TEST_SET_SAMPLES, test_y=TEST_SET_LABELS)
+run_test(dense_net, test_x=TEST_SET_SAMPLES, test_y=TEST_SET_LABELS, figure_path='figures', plot=[True|False])
 
-k_fold_validation(dense_net, test_x=TEST_SET_SAMPLES, test_y=TEST_SET_LABELS, k=K_FOLDS, epochs=NUM_EPOCHS_PER_FOLD)
+k_fold_validation(dense_net, test_x=TEST_SET_SAMPLES, test_y=TEST_SET_LABELS, k=K_FOLDS, epochs=NUM_EPOCHS_PER_FOLD, plot=[True|False])
 ```
 
 # Saving network to disk
@@ -123,4 +144,10 @@ is as easy as:
 dense_net.save_record()
 `
 
-There is an optional `save_path` parameter which is the folder where the record will save. It defaults to `records`.
+There is an optional `save_path` parameter which is the folder where the record will save. It defaults to `records`. To display the record after saving:
+
+```
+from src.utils import display_record
+
+display_record(load_path='pth/to/pickle/file')
+```
