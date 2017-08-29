@@ -60,7 +60,7 @@ from src.utils import *
 
     Args:
         image: numpy array (1d vector) for single image
-        saliency_mape: numpy array (1d vector) for image
+        saliency_map: numpy array (1d vector) for image
         shape: the dimensions of the image. defaults to mnist.
 
 # get_saliency_map()
