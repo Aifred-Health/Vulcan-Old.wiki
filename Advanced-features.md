@@ -12,27 +12,37 @@ When creating another network but you want the input to be that of another netwo
 input_var = T.fmatrix('input')
 y = T.fmatrix('truth')
 
+network_auto_config = {
+    'mode': 'dense',
+    'units': [784, 392, 784],
+    'dropouts': [0.2, 0.2, 0.2],
+}
+
 autoencoder = Network(
     name='autoencoder_mnist',
     dimensions=(None, int(train_images.shape[1])),
     input_var=input_var,
     y=y,
-    units=[784, 392, 784],
-    dropouts=[0.2, 0.2, 0.2],
+    config=network_auto_config,
     input_network=None,
     num_classes=None
 )
 
 autoencoder.save_model() # not required 
 
+network_dense_config = {
+    'mode': 'dense',
+    'units': [1024, 1024, 784],
+    'dropouts': [0.2, 0.2, 0.2],
+}
+
 dense_net = Network(
     name='3_dense',
     dimensions=(None, int(train_images.shape[1])),
     input_var=input_var,
     y=y,
-    units=[4096, 1024, 784],
-    dropouts=[0.2, 0.2, 0.2],
-    input_network={'network': autoencoder, 'layer': 4},
+    config=network_dense_config,
+    input_network={'network': autoencoder, 'layer': 4, 'get_params': False},
     num_classes=10
 )
 dense_net.save_model() # can also save the input_network
@@ -42,7 +52,7 @@ You can load up embedded networks just by loading the deepest network just as yo
 
 # Custom cost function
 ***
-Once you have specified a new cost function, you need to update the neccesary properties of the network using:
+Once you have specified a new cost function, you need to update the necessary properties of the network using:
 ```
 my_net.cost = new_cost
 my_net.trainer = my_net.create_trainer()
@@ -51,22 +61,35 @@ my_net.validator = my_net.create_validator()
 ```
 # Snapshot ensemble
 ***
+With snapshot learning you specify a network just like you would normally.
 ```
 input_var = T.fmatrix('input')
 y = T.fmatrix('truth')
 
+network_dense_config = {
+    'mode': 'dense',
+    'units': [256],
+    'dropouts': [0.5],
+}
+
 dense_net = Network(
-    name='3_dense_test',
+    name='3_dense',
     dimensions=(None, int(train_images.shape[1])),
     input_var=input_var,
     y=y,
-    units=[784, 784],
-    dropouts=[0.2, 0.2],
+    config=network_dense_config,
     input_network=None,
     num_classes=10,
-    activation='rectify',
+    activation='selu',
+    pred_activation='softmax',
+    optimizer='adam',
     learning_rate=0.01
 )
+```
+
+Then you can create a snapshot module where you feed it the network you designed.
+```
+from src.snapshot_ensemble import Snapshot
 
 ensemble_dense = Snapshot(
     name='snap_test',
