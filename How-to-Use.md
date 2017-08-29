@@ -151,3 +151,4 @@ from src.utils import display_record
 
 display_record(load_path='pth/to/pickle/file')
 ```
+more information on this can be found [here](https://github.com/rfratila/aifred/wiki/Utilities#display_record)
