@@ -1,11 +1,11 @@
 # Contents
-* [Building a network](https://github.com/rfratila/aifred/wiki/How-to-Use#building-a-network)
-* [Loading a network from disk](https://github.com/rfratila/aifred/wiki/How-to-Use#loading-a-network-from-disk)
-* [Get network output](https://github.com/rfratila/aifred/wiki/How-to-Use#get-network-output)
-* [Training the model](https://github.com/rfratila/aifred/wiki/How-to-Use#training-the-model)
-* [Conducting the test suite](https://github.com/rfratila/aifred/wiki/How-to-Use#conducting-the-test-suite)
-* [Saving network to disk](https://github.com/rfratila/aifred/wiki/How-to-Use#saving-network-to-disk)
-* [Saving the training data to disk](https://github.com/rfratila/aifred/wiki/How-to-Use#saving-the-training-data-to-disk)
+* [Building a network](https://github.com/rfratila/Vulcan/wiki/How-to-Use#building-a-network)
+* [Loading a network from disk](https://github.com/rfratila/Vulcan/wiki/How-to-Use#loading-a-network-from-disk)
+* [Get network output](https://github.com/rfratila/Vulcan/wiki/How-to-Use#get-network-output)
+* [Training the model](https://github.com/rfratila/Vulcan/wiki/How-to-Use#training-the-model)
+* [Conducting the test suite](https://github.com/rfratila/Vulcan/wiki/How-to-Use#conducting-the-test-suite)
+* [Saving network to disk](https://github.com/rfratila/Vulcan/wiki/How-to-Use#saving-network-to-disk)
+* [Saving the training data to disk](https://github.com/rfratila/Vulcan/wiki/How-to-Use#saving-the-training-data-to-disk)
 
 # Building a network
 ***
@@ -61,7 +61,7 @@ Since we save the entire Network object to disk, this alleviates the trouble of 
 dense_net = Network.load_model('path/to_model.network')
 `
 
-Since certain variables are ommited from save, the network will load some of them and then build the rest of them internally. No additional steps are needed to be taken except for making sure your .theanorc file is configured properly.
+Since certain variables are omitted from saving, the network will load some of them and then build the rest of them internally. No additional steps are needed to be taken except for making sure your .theanorc file is configured properly.
 
 # Get network output
 ***
@@ -151,4 +151,4 @@ from src.utils import display_record
 
 display_record(load_path='pth/to/pickle/file')
 ```
-more information on this can be found [here](https://github.com/rfratila/aifred/wiki/Utilities#display_record)
+more information on this can be found [here](https://github.com/rfratila/Vulcan/wiki/Utilities#display_record)
