@@ -1,16 +1,16 @@
 Contents
-* [display_tsne()](https://github.com/rfratila/aifred/wiki/Utilities#display_tsne)
-* [display_receptive_fields()](https://github.com/rfratila/aifred/wiki/Utilities#display_receptive_fields)
-* [get_notable_indices()](https://github.com/rfratila/aifred/wiki/Utilities#get_notable_indices)
-* [display_saliency_overlay()](https://github.com/rfratila/aifred/wiki/Utilities#display_saliency_overlay)
-* [get_saliency_map()](https://github.com/rfratila/aifred/wiki/Utilities#get_saliency_map)
-* [get_all_embedded_networks()](https://github.com/rfratila/aifred/wiki/Utilities#get_all_embedded_networks)
-* [round_list()](https://github.com/rfratila/aifred/wiki/Utilities#round_list)
-* [get_confusion_matrix()](https://github.com/rfratila/aifred/wiki/Utilities#get_confusion_matrix)
-* [get_one_hot()](https://github.com/rfratila/aifred/wiki/Utilities#get_one_hot)
-* [get_class()](https://github.com/rfratila/aifred/wiki/Utilities#get_class)
-* [display_record()](https://github.com/rfratila/aifred/wiki/Utilities#display_record)
-* [get_timestamp()](https://github.com/rfratila/aifred/wiki/Utilities#get_timestamp)
+* [display_tsne()](https://github.com/rfratila/Vulcan/wiki/Utilities#display_tsne)
+* [display_receptive_fields()](https://github.com/rfratila/Vulcan/wiki/Utilities#display_receptive_fields)
+* [get_notable_indices()](https://github.com/rfratila/Vulcan/wiki/Utilities#get_notable_indices)
+* [display_saliency_overlay()](https://github.com/rfratila/Vulcan/wiki/Utilities#display_saliency_overlay)
+* [get_saliency_map()](https://github.com/rfratila/Vulcan/wiki/Utilities#get_saliency_map)
+* [get_all_embedded_networks()](https://github.com/rfratila/Vulcan/wiki/Utilities#get_all_embedded_networks)
+* [round_list()](https://github.com/rfratila/Vulcan/wiki/Utilities#round_list)
+* [get_confusion_matrix()](https://github.com/rfratila/Vulcan/wiki/Utilities#get_confusion_matrix)
+* [get_one_hot()](https://github.com/rfratila/Vulcan/wiki/Utilities#get_one_hot)
+* [get_class()](https://github.com/rfratila/Vulcan/wiki/Utilities#get_class)
+* [display_record()](https://github.com/rfratila/Vulcan/wiki/Utilities#display_record)
+* [get_timestamp()](https://github.com/rfratila/Vulcan/wiki/Utilities#get_timestamp)
 
 To use any of these:
 
@@ -140,4 +140,4 @@ Display the training curve for a network training session.
 
 # get_timestamp()
 ***
-Returns a 14 digit timestamp that is used for all saving to know which files are paired up with eachother
+Returns a 14 digit timestamp that is used for all saving to know which files are paired up with each other
