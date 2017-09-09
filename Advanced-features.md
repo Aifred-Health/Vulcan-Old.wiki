@@ -1,7 +1,7 @@
 # Contents
-* [Stitching networks together](https://github.com/rfratila/aifred/wiki/Advanced-features#stitching-networks-together)
-* [Custom cost function](https://github.com/rfratila/aifred/wiki/Advanced-features#custom-cost-function)
-* [Snapshot ensemble](https://github.com/rfratila/aifred/wiki/Advanced-features#snapshot-ensemble)
+* [Stitching networks together](https://github.com/rfratila/Vulcan/wiki/Advanced-features#stitching-networks-together)
+* [Custom cost function](https://github.com/rfratila/Vulcan/wiki/Advanced-features#custom-cost-function)
+* [Snapshot ensemble](https://github.com/rfratila/Vulcan/wiki/Advanced-features#snapshot-ensemble)
 
 # Stitching networks together
 ***
@@ -53,7 +53,7 @@ You just need to specify:
          included in the list of layers for a network.
 * get_params: if you want the input model to be trainable by the receiving network
 
-You can load up embedded networks just by loading the deepest network just as you normally would [load](https://github.com/rfratila/aifred/wiki/How-to-Use#loading-a-network-from-disk) a network. Behind the scenes, it will extract the other networks and recursively build the Theano graph. You can use the [get_all_embedded_networks()](https://github.com/rfratila/aifred/wiki/Utilities#get_all_embedded_networks()) from utils to get a list of the embedded networks in ascending order. Shallower networks will be saved automatically if not already saved before the deeper network. ***NOTE*** If you choose to train a shallower network some more, make sure to save it and then save the deepest network again to update it.
+You can load up embedded networks just by loading the deepest network just as you normally would [load](https://github.com/rfratila/Vulcan/wiki/How-to-Use#loading-a-network-from-disk) a network. Behind the scenes, it will extract the other networks and recursively build the Theano graph. You can use the [get_all_embedded_networks()](https://github.com/rfratila/Vulcan/wiki/Utilities#get_all_embedded_networks()) from utils to get a list of the embedded networks in ascending order. Shallower networks will be saved automatically if not already saved before the deeper network. ***NOTE*** If you choose to train a shallower network some more, make sure to save it and then save the deepest network again to update it.
 
 # Custom cost function
 ***
