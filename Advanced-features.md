@@ -94,7 +94,7 @@ dense_net = Network(
 
 Then you can create a snapshot module where you feed it the network you designed.
 ```
-from src.snapshot_ensemble import Snapshot
+from vulcanai.snapshot_ensemble import Snapshot
 
 ensemble_dense = Snapshot(
     name='snap_test',
