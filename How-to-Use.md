@@ -12,7 +12,7 @@
 
 The Network object is equipped with constructing any DNN by specifying a few variables first.
 ```
-from src.net import Network
+from vulcanai.net import Network
 
 input_var = T.fmatrix('input')
 y = T.fmatrix('truth')
@@ -103,7 +103,7 @@ dense_net.train(
 The method run_test() will perform all the relevant metrics that one would need to determine if the model is performing well enough. Passing it test samples and labels (which have not been trained on) is all it requires.
 
 ```
-from src.model_tests import run_test, k_fold_validation
+from vulcanai.model_tests import run_test, k_fold_validation
 
 run_test(dense_net, test_x=TEST_SET_SAMPLES, test_y=TEST_SET_LABELS, figure_path='figures', plot=[True|False])
 
@@ -147,7 +147,7 @@ dense_net.save_record()
 There is an optional `save_path` parameter which is the folder where the record will save. It defaults to `records`. To display the record after saving:
 
 ```
-from src.utils import display_record
+from vulcanai.utils import display_record
 
 display_record(load_path='pth/to/pickle/file')
 ```
