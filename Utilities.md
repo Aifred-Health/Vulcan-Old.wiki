@@ -15,7 +15,7 @@ Contents
 To use any of these:
 
 `
-from src.utils import *
+from vulcanai.utils import *
 `
 # display_tsne()
 ***
