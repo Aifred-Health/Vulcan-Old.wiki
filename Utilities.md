@@ -11,6 +11,7 @@ Contents
 * [get_class()](https://github.com/rfratila/Vulcan/wiki/Utilities#get_class)
 * [display_record()](https://github.com/rfratila/Vulcan/wiki/Utilities#display_record)
 * [get_timestamp()](https://github.com/rfratila/Vulcan/wiki/Utilities#get_timestamp)
+* [stitch_datasets()](https://github.com/rfratila/Vulcan/wiki/Utilities#stitch_datasets)
 
 To use any of these:
 
@@ -141,3 +142,14 @@ Display the training curve for a network training session.
 # get_timestamp()
 ***
 Returns a 14 digit timestamp that is used for all saving to know which files are paired up with each other
+
+# stitch_datasets()
+***
+Concatenate 2 or more datasets together specifying a list of features which require an extra present column. If no list of features is specified, add present column for all features.
+
+    Args:
+        df_list: list of dataframes to stitch together
+        on: key that specifies which features column to use in each dataset to identify the specific examples of all datasets
+        index_list: list of feature columns to add present bit (default None)
+
+    Returns: concatenated dataframe
